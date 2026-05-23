@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", sans-serif;
+  --color-accent: #A6FA8F;
+  --color-accent-dark: #82E46C;
+  --color-surface: #0a0a0a;
+  --color-border-glass: rgba(255, 255, 255, 0.08);
+
+  --color-bg-base: #000000;
+  --color-text-base: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.4);
+}
+
+.light-mode {
+  --color-bg-base: #f8f9fa;
+  --color-text-base: #000000;
+  --color-text-muted: rgba(0, 0, 0, 0.5);
+  --color-surface: #ffffff;
+  --color-border-glass: rgba(0, 0, 0, 0.08);
+  --color-accent: #2e8b57;
+  --code-opacity: 0.3;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-bg-base)] text-[var(--color-text-base)] font-sans antialiased transition-colors duration-500;
+  }
+}
+
+.glass-panel {
+  @apply bg-[var(--color-surface)]/60 backdrop-blur-2xl border border-[var(--color-border-glass)];
+}
+
+.text-reveal {
+  @apply bg-clip-text text-transparent bg-gradient-to-b from-[var(--color-text-base)] to-[var(--color-text-muted)];
+}
+
+.grid-bg {
+  background-image: 
+    linear-gradient(to right, var(--color-border-glass) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-border-glass) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+

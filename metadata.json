@@ -1,0 +1,8 @@
+{
+  "name": "Codlab",
+  "description": "Premium SMM, veb tərtibat və IT dəstək xidmətləri təqdim edən minimalist rəqəmsal agentlik.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
